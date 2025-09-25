@@ -1,115 +1,62 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "./style/Register.css";
+import { useNavigate } from "react-router-dom";
+import "./Register.css";
+import API from "../api";
+import axios from "axios";
 
 function Register() {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: ""
-    });
-    const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const navigate = useNavigate();
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prevState => ({
-            ...prevState,
-            [name]: value
-        }));
-    };
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post("http://127.0.0.1:8000/api/register/", { username, email, password, first_name: firstName, last_name: lastName },
+        {headers: { 'Content-Type': 'application/json' }}
+      );
+      navigate("/login");
+    } catch (err) {
+      console.error("Registration error:", err);
+      
+      // Show specific error message if available
+      if (err.response?.data?.message) {
+        alert(`Registration failed: ${err.response.data.message}`);
+      } else if (err.response?.data?.error) {
+        
+        alert(`Registration failed: ${err.response.data.error}`);
+      } else if (err.response?.status === 400) {
+        alert("Registration failed: Invalid data provided");
+      } else if (err.response?.status === 409) {
+        alert("Registration failed: Username or email already exists");
+      } else if (err.message === "Network Error") {
+        alert("Registration failed: Cannot connect to server. Make sure the backend is running.");
+      } else {
+        alert(`Registration failed: ${err.message || "Unknown error"}`);
+      }
+    }
+  };
 
-    const handleRegister = (e) => {
-        e.preventDefault();
-        if (formData.password !== formData.confirmPassword) {
-            alert("Passwords don't match!");
-            return;
-        }
-        localStorage.setItem("user", JSON.stringify({
-            name: formData.name,
-            email: formData.email
-        }));
-        navigate("/profile");
-    };
-
-    return (
-        <div className="register-container">
-            <div className="register-box">
-                <h2>Create Account</h2>
-                <form onSubmit={handleRegister} className="register-form">
-                    <div className="form-group">
-                        <label htmlFor="name">Full Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="Enter your full name"
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="Enter your email"
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            placeholder="Create a password"
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="confirmPassword">Confirm Password</label>
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            value={formData.confirmPassword}
-                            onChange={handleChange}
-                            placeholder="Confirm your password"
-                            required
-                        />
-                    </div>
-                    <button type="submit" className="register-button">
-                        Create Account
-                    </button>
-                </form>
-                
-                <div className="form-divider">
-                    <span>Or register with</span>
-                </div>
-                
-                <div className="social-buttons">
-                    <button className="social-button">
-                        Google
-                    </button>
-                    <button className="social-button">
-                        Facebook
-                    </button>
-                </div>
-
-                <div className="register-footer">
-                    Already have an account?
-                    <Link to="/login">Sign In</Link>
-                </div>
-            </div>
-        </div>
-    );
+  return (
+    <div className="register-container">
+      <form className="register-form" onSubmit={handleRegister}>
+        <h2>Register</h2>
+        <input placeholder="Username"
+          value={username} onChange={(e) => setUsername(e.target.value)} /><br />
+        <input placeholder="Email"
+          value={email} onChange={(e) => setEmail(e.target.value)} /><br />
+        <input type="password" placeholder="Password"
+          value={password} onChange={(e) => setPassword(e.target.value)} /><br />
+        <input placeholder="First Name"
+          value={firstName} onChange={(e) => setFirstName(e.target.value)} /><br />
+        <input placeholder="Last Name"
+          value={lastName} onChange={(e) => setLastName(e.target.value)} /><br />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  );
 }
-
 export default Register;
