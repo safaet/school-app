@@ -1,10 +1,9 @@
-
 .register-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  padding: 2rem;
   background-color: #f0f2f5;
 }
 
@@ -15,7 +14,7 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  width: 300px;
+  width: 400px;
 }
 
 .register-form h2 {
@@ -24,12 +23,42 @@
   color: #333;
 }
 
-.register-form input {
+.role-selector {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1.5rem;
+}
+
+.role-selector label {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.role-selector input[type="radio"] {
+  display: none;
+}
+
+.role-selector input[type="radio"]:checked + label {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] {
   margin-bottom: 1rem;
   padding: 0.75rem;
   border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 1rem;
+}
+
+.register-form input[type="file"] {
+  margin-bottom: 1rem;
 }
 
 .register-form button {
@@ -45,4 +74,18 @@
 
 .register-form button:hover {
   background-color: #0056b3;
+}
+
+.register-form label {
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+.register-form .image-preview {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    object-fit: cover;
 }
