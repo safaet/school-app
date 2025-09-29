@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import API from "../api";
+import "./style/Login.css";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -11,7 +12,7 @@ function Login() {
     e.preventDefault();
     try {
       const res = await API.post("login/", { username, password },
-        {headers: { 'Content-Type': 'application/json' }}
+        { headers: { "Content-Type": "application/json" } }
       );
       console.log("Login response:", res.data);
       localStorage.setItem("access", res.data.access);
@@ -24,16 +25,27 @@ function Login() {
   };
 
   return (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={handleLogin}>
-        <input placeholder="Username"
-          value={username} onChange={(e) => setUsername(e.target.value)} /><br />
-        <input type="password" placeholder="Password"
-          value={password} onChange={(e) => setPassword(e.target.value)} /><br />
+    <div className="login-container">
+      <form className="login-form" onSubmit={handleLogin}>
+        <h2>Login</h2>
+        <input
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
         <button type="submit">Login</button>
+        <p>
+          Don’t have an account? <Link to="/register">Register here</Link>
+        </p>
       </form>
     </div>
   );
 }
+
 export default Login;
