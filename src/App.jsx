@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from "./pages/Profile";
 import Logout from "./pages/Logout";
+import Admin from "./pages/Admin";
 
 
 function App() {
@@ -19,7 +20,7 @@ function App() {
         <Route path="register" element={<Register />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/logout" element={<Logout />} />
-
+        <Route path="/admin" element={<Admin />} />
 
       </Routes>
       </div>
